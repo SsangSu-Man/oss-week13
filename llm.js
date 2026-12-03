@@ -29,6 +29,7 @@ export async function ask(question) {
     },
     body: JSON.stringify({
       model: process.env.LLM_MODEL,
+      reasoning_effort: "low",
       messages: [
         { role: "system", content: SYSTEM },
         { role: "user", content: question },
@@ -56,6 +57,7 @@ export async function chat(history) {
     },
     body: JSON.stringify({
       model: process.env.LLM_MODEL,
+      reasoning_effort: "low",
       messages: [
         { role: "system", content: SYSTEM },
         ...history,
@@ -83,6 +85,7 @@ export async function analyze(text) {
     },
     body: JSON.stringify({
       model: process.env.LLM_MODEL,
+      reasoning_effort: "low",
       messages: [
         { role: "system", content: SYSTEM_JSON },
         { role: "user", content: text },
